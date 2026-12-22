@@ -1,0 +1,23 @@
+/* X-Lab mark, redrawn from the lab's sign. On hover, colour washes over
+   the ink half from right to left, then drains away in the same direction, in a loop. */
+.x-lab-mark { --drawn: #4a3a55; width: min(100%, 9.5rem); max-height: none; mix-blend-mode: normal; }
+[data-theme="dark"] .x-lab-mark { --drawn: #e4dbea; }
+.x-lab-mark svg { display: block; width: 100%; height: auto; }
+.xl-lines { fill: var(--drawn); }
+.xl-lines path:nth-child(1) { opacity: .28; }
+.xl-lines path:nth-child(2) { opacity: .45; }
+.xl-lines path:nth-child(3) { opacity: .8; }
+.xl-name { fill: var(--ink); font: 700 124px Arial, Helvetica, sans-serif; text-anchor: middle; }
+.xl-wash { opacity: 0; transition: opacity .6s; }
+.x-lab-mark:hover .xl-wash { opacity: .85; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Paused rather than removed on leaving, so the colour fades from where it was. */
+  .xl-tide { animation: xl-tide 5.2s linear infinite paused; }
+  .x-lab-mark:hover .xl-tide { animation-play-state: running; }
+  @keyframes xl-tide {
+    0% { transform: translateX(430px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+    42%, 52% { transform: translateX(-30px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+    94%, 100% { transform: translateX(-490px); }
+  }
+}
+@media (max-width: 620px) { .x-lab-mark { width: 7rem; height: auto; } }

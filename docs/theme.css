@@ -1,0 +1,39 @@
+/* Theme switch, and the dark version of the page. The light version is the default. */
+.masthead-inner nav { margin-left: auto; }
+.theme-toggle { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; margin: 0 -.6rem 0 clamp(.6rem, 2vw, 1.5rem); padding: 0; background: none; border: 0; border-radius: 50%; color: var(--olive); cursor: pointer; }
+.theme-toggle:hover { color: var(--ink); background: var(--soft); }
+.theme-toggle:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+.theme-toggle svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .is-sun, [data-theme="dark"] .theme-toggle .is-moon { display: none; }
+[data-theme="dark"] .theme-toggle .is-sun { display: block; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+@media (max-width: 540px) {
+  .masthead-inner { position: relative; }
+  .masthead-inner nav { margin-left: 0; }
+  .theme-toggle { position: absolute; top: .45rem; right: 0; margin: 0 -.6rem 0 0; }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #000000;
+  --ink: #ffffff;
+  --olive: #dedede;
+  --muted: #bdbdbd;
+  --line: #2c2c2c;
+  --soft: #191919;
+  --stage: #171717;
+  --card: #1d1d1d;
+  --accent: #f2f2f2;
+  --accent-hover: #cfcfcf;
+  --on-accent: #000000;
+}
+[data-theme="dark"] .watermark { mix-blend-mode: normal; }
+[data-theme="dark"] .uoft-mark img { filter: brightness(0) invert(1); }
+[data-theme="dark"] .uoft-mark svg { fill: var(--ink); }
+[data-theme="dark"] .mse-base { fill: #f2f2f2; stroke: #f2f2f2; }
+[data-theme="dark"] :is(.model-nameplate, .system-status, .system-label, .story-tag:not(.is-good, .is-weak, .is-link, .is-dark)) { background: #242424f2; color: #ededed; border-color: #3d3d3d; }
+[data-theme="dark"] .story-tag.is-weak { background: #4a3216; color: #f6cd97; }
+[data-theme="dark"] .story-tag.is-dark { background: #f2f2f2; color: #111111; }
+[data-theme="dark"] .core-window { border-color: #8a8a8a; box-shadow: 0 .6rem 1.6rem #000a; }
+[data-theme="dark"] .core-tag.is-m7 strong { color: #8fd0a9; }
+[data-theme="dark"] .core-tag.is-m4 strong { color: #e8b072; }

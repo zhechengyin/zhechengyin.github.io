@@ -1,0 +1,31 @@
+/* Lightmatter mark. On hover the letters turn to glass and a beam runs through
+   them like a waveguide: down the L, across the gap and through the M. */
+.light-mark { max-height: none; mix-blend-mode: normal; }
+.light-mark svg { display: block; width: 100%; height: auto; overflow: visible; }
+.light-base { fill: #f30; transition: opacity .5s; }
+.light-glow { opacity: 0; transition: opacity .4s; }
+.light-glow use { fill: none; stroke-width: 9; stroke-linejoin: round; }
+.light-lit { stroke: #f30; }
+.light-tail, .light-head, .light-gap { opacity: 0; }
+/* The blur softens the beam along its path; the clip keeps the letters sharp. */
+.light-tail { stroke: #ff8f57; filter: blur(2.2px); }
+.light-head { stroke: #fff3ea; filter: blur(1.1px); }
+.light-gap { fill: none; stroke: #ff7a45; stroke-width: 1; }
+.light-mark:hover .light-glow { opacity: 1; filter: drop-shadow(0 0 2.5px rgb(255 84 24 / .5)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .light-mark:hover .light-base { opacity: .2; }
+  .light-lit { stroke-dasharray: 130 300; }
+  .light-tail { stroke-dasharray: 13 300; }
+  .light-head { stroke-dasharray: 4 300; }
+  .light-mark:hover .light-lit { animation: light-fill 1.7s linear both; }
+  .light-mark:hover .light-tail { animation: light-tail 4.2s linear infinite; }
+  .light-mark:hover .light-head { animation: light-head 4.2s linear infinite; }
+  .light-mark:hover .light-gap { animation: light-gap 4.2s linear infinite; }
+  /* All fronts move at the same speed: 113 units in 1.7 s. */
+  @keyframes light-fill { from { stroke-dashoffset: 130; } to { stroke-dashoffset: 17; } }
+  @keyframes light-tail { 0% { stroke-dashoffset: 13; opacity: 1; } 40.476% { stroke-dashoffset: -100; opacity: 1; } 40.5%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+  @keyframes light-head { 0% { stroke-dashoffset: 4; opacity: 1; } 40.476% { stroke-dashoffset: -109; opacity: 1; } 40.5%, 100% { stroke-dashoffset: -109; opacity: 0; } }
+  @keyframes light-gap { 0%, 11% { opacity: 0; } 14%, 17% { opacity: 1; } 24%, 100% { opacity: 0; } }
+}
+@media (max-width: 620px) { .lightmatter .light-mark { width: 5rem; height: auto; } }

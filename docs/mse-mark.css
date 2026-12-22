@@ -1,0 +1,33 @@
+/* MSE cube mark. On hover the three faces slide apart along the crystal axes,
+   a lattice shows inside, and a slow glint crosses the metal. */
+.mse-mark { width: min(100%, 7.2rem); max-height: none; mix-blend-mode: normal; }
+.mse-mark svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* The thin stroke hides the seams between faces while the cube is closed. */
+.mse-base { fill: #231f20; stroke: #231f20; stroke-width: 2; }
+.mse-steel { opacity: 0; transition: opacity .6s; }
+.mse-mark:hover .mse-steel { opacity: 1; }
+.mse-glint { transform: skewX(-24deg); opacity: 0; }
+.mse-lattice { opacity: 0; transform-origin: 500px 581px; transition: opacity .4s; }
+.mse-mark:hover .mse-lattice { opacity: 1; }
+.mse-lattice path { fill: none; stroke: #7fa99b; stroke-width: 9; }
+.mse-lattice circle { fill: #2f8f78; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mse-face { transition: transform .9s cubic-bezier(.3, 0, .15, 1); }
+  .mse-mark:hover .is-top { transform: translateY(-120px); }
+  .mse-mark:hover .is-left { transform: translate(-104px, 60px); }
+  .mse-mark:hover .is-right { transform: translate(104px, 60px); }
+  .mse-lattice { transform: scale(.7); transition: opacity .5s, transform .9s cubic-bezier(.3, 0, .15, 1); }
+  .mse-mark:hover .mse-lattice { transform: none; transition-delay: .12s; }
+  .mse-mark:hover .mse-lattice circle { animation: mse-atom 3.6s calc(.6s + var(--d)) ease-in-out infinite; }
+  .mse-mark:hover .mse-glint { animation: mse-glint 3.6s .5s ease-in-out infinite; }
+  .mse-mark:hover .is-left .mse-glint { animation-delay: .7s; }
+  .mse-mark:hover .is-right .mse-glint { animation-delay: .95s; }
+  @keyframes mse-atom { 0%, 45%, 100% { fill: #2f8f78; } 18% { fill: #9ff0d6; } }
+  @keyframes mse-glint {
+    0% { transform: translateX(-100px) skewX(-24deg); opacity: 1; }
+    45% { transform: translateX(2100px) skewX(-24deg); opacity: 1; }
+    46%, 100% { transform: translateX(2100px) skewX(-24deg); opacity: 0; }
+  }
+}
+@media (max-width: 620px) { .mse-mark { width: 5rem; height: auto; } }

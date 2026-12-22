@@ -1,0 +1,10 @@
+.DS_Store
+# Source images the site does not use.
+docs/assets/autodial.webp
+docs/assets/ece.png
+docs/assets/lightmatter.svg
+docs/assets/mse.png
+docs/assets/notebook.jpg
+docs/assets/x-lab.jpg
+# Full résumé with the phone number. Never publish.
+*.private.pdf
